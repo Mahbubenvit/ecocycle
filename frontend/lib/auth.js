@@ -59,8 +59,8 @@ export const auth = betterAuth({
           try {
             const u = await db.collection('user').findOne({ _id: new ObjectId(String(session.userId)) });
             if (u && u.isActive === false) {
-              // Only operators can be deactivated, so an admin switched off by mistake is restored here.
-              if (u.role === 'admin') await db.collection('user').updateOne({ _id: u._id }, { $set: { isActive: true } });
+              // Only operators can be deactivated, so any other account switched off by mistake is restored here.
+              if (u.role !== 'operator') await db.collection('user').updateOne({ _id: u._id }, { $set: { isActive: true } });
               else throw new APIError('FORBIDDEN', { message: 'Your account has been deactivated. Contact an administrator.' });
             }
           } catch (e) {
