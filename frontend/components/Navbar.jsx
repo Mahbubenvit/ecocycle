@@ -1,9 +1,8 @@
 'use client';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { LayoutDashboard, LogOut, Menu, User, X, ChevronDown } from 'lucide-react';
-import { toast } from 'sonner';
 import Logo from './Logo';
 import { signOut, useSession } from '@/lib/auth-client';
 import ThemeToggle from './ThemeToggle';
@@ -30,13 +29,11 @@ export function Avatar({ user, size = 36 }) {
 }
 
 export function ProfileMenu({ user, align = 'end' }) {
-  const router = useRouter();
   const role = user.role || 'customer';
   async function logout() {
     await signOut();
-    toast.success('Signed out');
-    router.push('/');
-    router.refresh();
+    // full page load: drops the cached JWT and all fetched data of this user
+    window.location.assign('/');
   }
   return (
     <div className={`dropdown dropdown-${align}`}>

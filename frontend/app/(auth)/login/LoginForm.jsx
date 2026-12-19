@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -24,7 +24,6 @@ const schema = z.object({
 });
 
 export default function LoginForm() {
-  const router = useRouter();
   const next = useSearchParams().get('next') || '';
   const [show, setShow] = useState(false);
   const [gLoading, setGLoading] = useState(false);
@@ -40,8 +39,8 @@ export default function LoginForm() {
       return;
     }
     toast.success('Welcome back!');
-    router.push(`/go${next ? `?next=${encodeURIComponent(next)}` : ''}`);
-    router.refresh();
+    // full page load, so nothing cached from a previous account survives
+    window.location.assign(`/go${next ? `?next=${encodeURIComponent(next)}` : ''}`);
   }
 
   function fillDemo(d) {

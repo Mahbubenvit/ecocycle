@@ -21,6 +21,28 @@ const areas = [
   { name: 'Riverside', city: 'Metro City', description: 'Riverside apartments and small businesses.' },
   { name: 'Lakeview', city: 'Lakeshire', description: 'Lakeview estates and the surrounding commercial strip.' },
   { name: 'Old Town', city: 'Lakeshire', description: 'Historic centre with weekly collection routes.' },
+  { name: 'Berlin', city: 'Germany', description: 'Scheduled pickups across Berlin.' },
+  { name: 'Munich', city: 'Germany', description: 'Scheduled pickups across Munich.' },
+  { name: 'Hamburg', city: 'Germany', description: 'Scheduled pickups across Hamburg.' },
+  { name: 'London', city: 'United Kingdom', description: 'Scheduled pickups across London.' },
+  { name: 'Paris', city: 'France', description: 'Scheduled pickups across Paris.' },
+  { name: 'Madrid', city: 'Spain', description: 'Scheduled pickups across Madrid.' },
+  { name: 'Rome', city: 'Italy', description: 'Scheduled pickups across Rome.' },
+  { name: 'Amsterdam', city: 'Netherlands', description: 'Scheduled pickups across Amsterdam.' },
+  { name: 'New York', city: 'United States', description: 'Scheduled pickups across New York.' },
+  { name: 'Los Angeles', city: 'United States', description: 'Scheduled pickups across Los Angeles.' },
+  { name: 'Toronto', city: 'Canada', description: 'Scheduled pickups across Toronto.' },
+  { name: 'São Paulo', city: 'Brazil', description: 'Scheduled pickups across São Paulo.' },
+  { name: 'Dhaka', city: 'Bangladesh', description: 'Scheduled pickups across Dhaka.' },
+  { name: 'Chattogram', city: 'Bangladesh', description: 'Scheduled pickups across Chattogram.' },
+  { name: 'Delhi', city: 'India', description: 'Scheduled pickups across Delhi.' },
+  { name: 'Mumbai', city: 'India', description: 'Scheduled pickups across Mumbai.' },
+  { name: 'Dubai', city: 'United Arab Emirates', description: 'Scheduled pickups across Dubai.' },
+  { name: 'Singapore', city: 'Singapore', description: 'Scheduled pickups across Singapore.' },
+  { name: 'Tokyo', city: 'Japan', description: 'Scheduled pickups across Tokyo.' },
+  { name: 'Sydney', city: 'Australia', description: 'Scheduled pickups across Sydney.' },
+  { name: 'Cairo', city: 'Egypt', description: 'Scheduled pickups across Cairo.' },
+  { name: 'Nairobi', city: 'Kenya', description: 'Scheduled pickups across Nairobi.' },
 ];
 const centers = [
   { name: 'GreenLoop Recycling Hub', address: '12 Industrial Park Road, Metro City' },
@@ -116,7 +138,7 @@ async function seedDemoRequests(customer, operator) {
 
 async function main() {
   await mongoose.connect(config.mongoUri);
-  console.log(`Seeding "${mongoose.connection.name}" ...`);
+  console.log(`Seeding "${mongoose.connection.name}" on ${mongoose.connection.host} ...`);
   await Promise.all([Area, Category, CollectionRequest, Payment, RecyclingCenter].map((m) => m.createIndexes()));
 
   for (const c of categories) await Category.updateOne({ slug: c.slug }, { $setOnInsert: { ...c, isActive: true } }, { upsert: true });

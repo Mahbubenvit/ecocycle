@@ -1,7 +1,6 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -22,7 +21,6 @@ const schema = z
   .refine((d) => d.password === d.confirm, { path: ['confirm'], message: 'Passwords do not match' });
 
 export default function RegisterForm() {
-  const router = useRouter();
   const [show, setShow] = useState(false);
   const [gLoading, setGLoading] = useState(false);
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({ resolver: zodResolver(schema), defaultValues: { name: '', email: '', phone: '', password: '', confirm: '' } });
@@ -36,8 +34,8 @@ export default function RegisterForm() {
       return;
     }
     toast.success('Account created! Welcome to EcoCycle 🌱');
-    router.push('/go');
-    router.refresh();
+    // full page load, so nothing cached from a previous account survives
+    window.location.assign('/go');
   }
 
   async function google() {
