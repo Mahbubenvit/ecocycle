@@ -4,7 +4,9 @@ import { REQUEST_STATUSES, PAYMENT_STATUSES } from '../lib/utils.js';
 const { Schema } = mongoose;
 
 /** Better Auth owns the `user` collection. We read/update it through a loose model. */
-export const AuthUser = mongoose.models.AuthUser || mongoose.model('AuthUser', new Schema({}, { strict: false, collection: 'user' }));
+export const AuthUser = mongoose.models.AuthUser || // strictQuery must be off here: this schema declares no fields, so the global strictQuery=true would
+// silently drop filters such as { role: 'operator' } and match every user.
+mongoose.model('AuthUser', new Schema({}, { strict: false, strictQuery: false, collection: 'user' }));
 
 export const Category = mongoose.model(
   'Category',
