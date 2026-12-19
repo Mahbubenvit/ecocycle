@@ -23,14 +23,13 @@ const schema = z.object({
   password: z.string().min(1, 'Password is required'),
 });
 
-export default function LoginForm() {
+export default function LoginForm({ googleOn }) {
   const next = useSearchParams().get('next') || '';
   const [show, setShow] = useState(false);
   const [gLoading, setGLoading] = useState(false);
   const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm({ resolver: zodResolver(schema), defaultValues: { email: '', password: '' } });
   const demoOn = process.env.NEXT_PUBLIC_DEMO_LOGIN !== 'false';
   const [picked, setPicked] = useState('');
-  const googleOn = process.env.NEXT_PUBLIC_GOOGLE_ENABLED === 'true';
 
   async function onSubmit(values) {
     const { error } = await authClient.signIn.email({ email: values.email, password: values.password });

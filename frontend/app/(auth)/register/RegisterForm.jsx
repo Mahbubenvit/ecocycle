@@ -20,11 +20,10 @@ const schema = z
   })
   .refine((d) => d.password === d.confirm, { path: ['confirm'], message: 'Passwords do not match' });
 
-export default function RegisterForm() {
+export default function RegisterForm({ googleOn }) {
   const [show, setShow] = useState(false);
   const [gLoading, setGLoading] = useState(false);
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({ resolver: zodResolver(schema), defaultValues: { name: '', email: '', phone: '', password: '', confirm: '' } });
-  const googleOn = process.env.NEXT_PUBLIC_GOOGLE_ENABLED === 'true';
 
   async function onSubmit(v) {
     // NOTE: no role is sent – the server always creates a Customer
