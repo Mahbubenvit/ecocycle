@@ -30,8 +30,8 @@ export default function Hero({ categories = [] }) {
             Tell us what you have and when you are home. A trained collector weighs it, you pay only for that weight, and we show you what was recycled.
           </motion.p>
           <motion.div {...fade(0.15)} className="mt-8 flex flex-wrap items-center gap-3">
-            <Link href="/dashboard/request-pickup" className="btn-eco group">Book a pickup <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" /></Link>
-            <Link href="/services#estimator" className="btn-eco-outline">See what it costs</Link>
+            <Link href="/dashboard/request-pickup" className="btn-eco group">Request Waste Pickup <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" /></Link>
+            <Link href="/services" className="btn-eco-outline">Explore Services</Link>
           </motion.div>
           <motion.ul {...fade(0.22)} className="mt-10 grid gap-6 border-t border-base-300 pt-7 sm:grid-cols-3">
             {POINTS.map((p) => (

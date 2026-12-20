@@ -49,7 +49,7 @@ export default function RegisterForm({ googleOn }) {
   return (
     <div>
       <h1 className="font-display text-3xl font-semibold text-secondary">Create your account</h1>
-      <p className="mt-1 text-sm text-base-content/60">Join EcoCycle and request your first pickup in minutes.</p>
+      <p className="mt-1 text-sm text-base-content/60">Join EcoCycle and request your first pickup in minutes. This creates a customer account; operators are added by the administrator.</p>
       <form onSubmit={handleSubmit(onSubmit)} className="mt-7 space-y-4" noValidate>
         <Field label="Full name" required error={errors.name?.message}><input autoComplete="name" className="input input-bordered w-full" placeholder="Jane Doe" {...register('name')} /></Field>
         <Field label="Email address" required error={errors.email?.message}><input type="email" autoComplete="email" className="input input-bordered w-full" placeholder="you@example.com" {...register('email')} /></Field>
