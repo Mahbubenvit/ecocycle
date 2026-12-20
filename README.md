@@ -1,6 +1,19 @@
-# EcoCycle – Smart Waste Collection & Recycling Platform
+# EcoCycle
 
-Next.js (App Router) + Better Auth + Express + MongoDB (Mongoose) + Stripe + Cloudinary + Gemini.
+A smart waste collection and recycling platform: customers book a doorstep pickup, an admin approves it and assigns an operator, the operator records the real weight, and the customer pays online before the waste is recycled. Three roles (Admin, Operator, Customer), Stripe payments and a Gemini recycling assistant.
+
+| | |
+|---|---|
+| **Live site** | https://frontend-fawn-zeta-97.vercel.app |
+| **Live API** | https://ecocycle-yepz.onrender.com |
+| **Repository** | https://github.com/Mahbubenvit/ecocycle |
+| **Base path** | `/api` |
+
+> The API runs on a free plan and sleeps when idle, so the first request can take about a minute.
+
+Demo logins are listed under [Demo credentials](#demo-credentials-created-by-npm-run-seed), and on the login page.
+
+**Stack:** Next.js (App Router) + Better Auth + Express + MongoDB (Mongoose) + Stripe + Cloudinary + Gemini.
 
 ```
 ecocycle/
