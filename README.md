@@ -2,6 +2,7 @@
 
 A smart waste collection and recycling platform: customers book a doorstep pickup, an admin approves it and assigns an operator, the operator records the real weight, and the customer pays online before the waste is recycled. Three roles (Admin, Operator, Customer), Stripe payments and a Gemini recycling assistant.
 
+
 | | |
 |---|---|
 | **Live site** | https://frontend-fawn-zeta-97.vercel.app |
@@ -37,6 +38,7 @@ ecocycle/
 3. The browser sends `Authorization: Bearer <token>` to Express (`lib/api.js`).
 4. Express (`middleware/auth.js`) verifies signature + issuer + audience against the JWKS, then **re-loads the user from MongoDB** so role and `isActive` can never be stale or spoofed. `requireRole()` guards every private route; all queries are additionally scoped by owner (`customer` / `operator` id).
 5. `role` is a Better Auth additional field with `input:false`, so it cannot be supplied on sign-up or profile update. Public sign-up always creates a **customer**. Admin comes from the seed script; Operators can only be created by an Admin (`POST /api/admin/operators`).
+
 
 ## Run locally
 Prerequisites: Node 20+, a MongoDB (local or Atlas).
