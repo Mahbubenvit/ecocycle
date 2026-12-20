@@ -65,7 +65,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-base-300/70 bg-base-100/85 backdrop-blur-md">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
+      <div className="container-page flex h-16 items-center justify-between gap-2 sm:gap-4">
         <Logo />
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {links.map((l) => (
@@ -74,7 +74,7 @@ export default function Navbar() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <ThemeToggle />
           {isPending ? (
             <div className="skeleton h-9 w-32 rounded-full" />
@@ -87,8 +87,8 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Link href="/login" className="btn btn-sm btn-ghost rounded-full">Login</Link>
-              <Link href="/register" className="btn btn-sm btn-primary rounded-full">Register</Link>
+              <Link href="/login" className="btn btn-sm btn-ghost rounded-full px-2.5 sm:px-3">Login</Link>
+              <Link href="/register" className="btn btn-sm btn-primary rounded-full px-3 sm:px-4">Register</Link>
             </>
           )}
           <button className="btn btn-square btn-ghost btn-sm lg:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open}>
