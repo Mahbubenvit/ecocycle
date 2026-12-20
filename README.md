@@ -11,7 +11,17 @@ A smart waste collection and recycling platform: customers book a doorstep picku
 
 > The API runs on a free plan and sleeps when idle, so the first request can take about a minute.
 
-Demo logins are listed under [Demo credentials](#demo-credentials-created-by-npm-run-seed), and on the login page.
+## Demo accounts
+
+Open the [login page](https://frontend-fawn-zeta-97.vercel.app/login), click a role under **Try a demo account**, then press **Login**.
+
+| Role | Email | Password | What you can do |
+|---|---|---|---|
+| **Admin** | `admin@ecocycle.test` | `Admin@12345` | Manage categories, areas and operators; approve and assign requests; view statistics |
+| **Operator** | `operator@ecocycle.test` | `Operator@12345` | Schedule pickups, record collected weight, confirm fees, record recycling |
+| **Customer** | `customer@ecocycle.test` | `Customer@12345` | Request pickups, track status, pay online, view history |
+
+**Test payment (Stripe test mode):** card `4242 4242 4242 4242`, any future expiry date, any 3-digit CVC.
 
 **Stack:** Next.js (App Router) + Better Auth + Express + MongoDB (Mongoose) + Stripe + Cloudinary + Gemini.
 
