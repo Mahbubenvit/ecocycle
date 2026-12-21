@@ -2,14 +2,31 @@
 
 A smart waste collection and recycling platform: customers book a doorstep pickup, an admin approves it and assigns an operator, the operator records the real weight, and the customer pays online before the waste is recycled. Three roles (Admin, Operator, Customer), Stripe payments and a Gemini recycling assistant.
 
+1. Live frontend URL
+https://frontend-fawn-zeta-97.vercel.app
 
-| | |
-|---|---|
-| **Live site** | https://frontend-fawn-zeta-97.vercel.app |
-| **Live API** | https://ecocycle-yepz.onrender.com |
-| **Repository** | https://github.com/Mahbubenvit/ecocycle |
-| **Base path** | `/api` |
+2. Live backend URL
+https://ecocycle-yepz.onrender.com
 
+3. GitHub repository URL
+https://github.com/Mahbubenvit/ecocycle
+
+4. Admin demo credentials
+Email: admin@ecocycle.test
+Password: Admin@12345
+
+5. Operator demo credentials
+Email: operator@ecocycle.test
+Password: Operator@12345
+
+6. Customer demo credentials
+Email: customer@ecocycle.test
+Password: Customer@12345
+
+Notes:
+- Login page: https://frontend-fawn-zeta-97.vercel.app/login (demo buttons fill the logins)
+-Stripe test card: 4242 4242 4242 4242, expiry 12/30, CVC 123 (any future date and any 3-digit CVC also work)
+- The backend runs on a free plan, so the first request may take about a minute.
 > The API runs on a free plan and sleeps when idle, so the first request can take about a minute.
 
 ## Demo accounts
