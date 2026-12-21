@@ -11,18 +11,6 @@ https://ecocycle-yepz.onrender.com
 3. GitHub repository URL
 https://github.com/Mahbubenvit/ecocycle
 
-4. Admin demo credentials
-Email: admin@ecocycle.test
-Password: Admin@12345
-
-5. Operator demo credentials
-Email: operator@ecocycle.test
-Password: Operator@12345
-
-6. Customer demo credentials
-Email: customer@ecocycle.test
-Password: Customer@12345
-
 Notes:
 - Login page: https://frontend-fawn-zeta-97.vercel.app/login (demo buttons fill the logins)
 -Stripe test card: 4242 4242 4242 4242, expiry 12/30, CVC 123 (any future date and any 3-digit CVC also work)
