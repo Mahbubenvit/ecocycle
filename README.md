@@ -11,12 +11,6 @@ https://ecocycle-yepz.onrender.com
 3. GitHub repository URL
 https://github.com/Mahbubenvit/ecocycle
 
-Notes:
-- Login page: https://frontend-fawn-zeta-97.vercel.app/login (demo buttons fill the logins)
--Stripe test card: 4242 4242 4242 4242, expiry 12/30, CVC 123 (any future date and any 3-digit CVC also work)
-- The backend runs on a free plan, so the first request may take about a minute.
-> The API runs on a free plan and sleeps when idle, so the first request can take about a minute.
-
 ## Demo accounts
 
 Open the [login page](https://frontend-fawn-zeta-97.vercel.app/login), click a role under **Try a demo account**, then press **Login**.
